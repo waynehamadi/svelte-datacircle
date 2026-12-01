@@ -1,0 +1,89 @@
+{
+	"name": "@datacircle/svelte",
+	"version": "0.1.0",
+	"description": "Svelte components and functions for Datacircle's open API. Find the best GTM APIs. List every API and see which provider ranks first on each one. Search every provider's pricing plans. See where a provider ranks. No API key needed.",
+	"keywords": [
+		"svelte",
+		"sveltekit",
+		"svelte5",
+		"runes",
+		"svelte-components",
+		"gtm",
+		"gtm-apis",
+		"api",
+		"api-directory",
+		"api-pricing",
+		"b2b-data",
+		"data-enrichment",
+		"datacircle"
+	],
+	"homepage": "https://datacircle.dev",
+	"bugs": {
+		"url": "https://github.com/waynehamadi/svelte-datacircle/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/waynehamadi/svelte-datacircle.git"
+	},
+	"license": "MIT",
+	"author": "Datacircle <wayne@datacircle.dev> (https://datacircle.dev)",
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"files": [
+		"dist",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*"
+	],
+	"types": "./dist/index.d.ts",
+	"svelte": "./dist/index.js",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js"
+		},
+		"./client": {
+			"types": "./dist/client.d.ts",
+			"default": "./dist/client.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build && npm run prepack",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"prepack": "svelte-kit sync && svelte-package && publint",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:live": "DATACIRCLE_LIVE=1 vitest run test/live"
+	},
+	"peerDependencies": {
+		"svelte": "^5.0.0"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-auto": "^8.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/package": "^3.0.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"happy-dom": "^21.0.4",
+		"publint": "^0.3.25",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
